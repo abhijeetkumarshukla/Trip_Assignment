@@ -53,17 +53,21 @@ export default async function LeadsPage({ searchParams }) {
   const { leads, trips, total } = await getLeads(searchParams);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-rust-500">Pipeline</p>
-          <h1 className="font-display text-3xl font-semibold text-ink-500 sm:text-4xl">Leads</h1>
-          <p className="mt-1 text-sm text-ink-300">
-            {total} {total === 1 ? "lead" : "leads"}
-            {total > PAGE_SIZE ? ` (showing latest ${PAGE_SIZE})` : ""}
-          </p>
+    <div className="space-y-8">
+      <section className="rounded-[2rem] border border-ink-100/15 bg-white p-6 shadow-sm shadow-ink-200/10">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xs uppercase tracking-[0.35em] text-rust-500">Pipeline</p>
+            <h1 className="mt-3 text-3xl font-semibold text-ink-900 sm:text-4xl">Leads</h1>
+            <p className="mt-2 text-sm leading-6 text-ink-500">
+              Filter and manage enquiries from travellers, all in one place.
+            </p>
+          </div>
+          <div className="rounded-3xl bg-cream-50 px-5 py-3 text-sm font-semibold text-ink-700">
+            {total} {total === 1 ? "lead" : "leads"} {total > PAGE_SIZE ? `(showing latest ${PAGE_SIZE})` : ""}
+          </div>
         </div>
-      </div>
+      </section>
 
       <LeadsFilters
         trips={trips}
@@ -73,45 +77,45 @@ export default async function LeadsPage({ searchParams }) {
         initialOwner={searchParams.owner || ""}
       />
 
-      <div className="card overflow-hidden">
+      <section className="rounded-[2rem] border border-ink-100/15 bg-white p-0 shadow-sm shadow-ink-200/10">
         {leads.length === 0 ? (
           <div className="px-6 py-16 text-center">
-            <p className="font-display text-lg text-ink-500">No leads found</p>
-            <p className="mt-1 text-sm text-ink-300">Try adjusting your search or filters.</p>
+            <p className="text-xl font-semibold text-ink-900">No leads found</p>
+            <p className="mt-2 text-sm text-ink-500">Try adjusting your search or filters.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-sm">
               <thead>
-                <tr className="border-b border-ink-100 bg-cream-50 text-left">
-                  <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink-300">Lead</th>
-                  <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink-300">Phone</th>
-                  <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink-300">Trip</th>
-                  <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink-300">Status</th>
-                  <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink-300">Owner</th>
-                  <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink-300">Created</th>
-                  <th className="px-5 py-3"></th>
+                <tr className="border-b border-ink-100 bg-cream-50 text-left text-xs uppercase tracking-[0.25em] text-ink-500">
+                  <th className="px-5 py-4">Lead</th>
+                  <th className="px-5 py-4">Phone</th>
+                  <th className="px-5 py-4">Trip</th>
+                  <th className="px-5 py-4">Status</th>
+                  <th className="px-5 py-4">Owner</th>
+                  <th className="px-5 py-4">Created</th>
+                  <th className="px-5 py-4"></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-100">
                 {leads.map((lead) => (
                   <tr key={lead.id} className="group transition-colors hover:bg-cream-50">
-                    <td className="px-5 py-3">
-                      <Link href={`/admin/leads/${lead.id}`} className="font-medium text-ink-500 group-hover:text-rust-500">
+                    <td className="px-5 py-4">
+                      <Link href={`/admin/leads/${lead.id}`} className="font-medium text-ink-900 transition-colors hover:text-rust-500">
                         {lead.name || "—"}
                       </Link>
-                      {lead.email ? <p className="text-xs text-ink-300">{lead.email}</p> : null}
+                      {lead.email ? <p className="mt-1 text-xs text-ink-400">{lead.email}</p> : null}
                     </td>
-                    <td className="px-5 py-3 text-ink-400">{lead.phone || "—"}</td>
-                    <td className="px-5 py-3">
-                      <p className="text-ink-500">{lead.trips?.name || "—"}</p>
-                      <p className="text-xs text-ink-300">{lead.trips?.destination}</p>
+                    <td className="px-5 py-4 text-ink-500">{lead.phone || "—"}</td>
+                    <td className="px-5 py-4">
+                      <p className="font-medium text-ink-900">{lead.trips?.name || "—"}</p>
+                      <p className="mt-1 text-xs text-ink-400">{lead.trips?.destination}</p>
                     </td>
-                    <td className="px-5 py-3"><StatusBadge status={lead.status} /></td>
-                    <td className="px-5 py-3 text-ink-400">{lead.owner_id ? "Assigned" : "Unassigned"}</td>
-                    <td className="px-5 py-3 text-ink-300">{formatDate(lead.created_at)}</td>
-                    <td className="px-5 py-3 text-right">
-                      <Link href={`/admin/leads/${lead.id}`} className="text-xs font-semibold text-rust-500 opacity-0 transition-opacity group-hover:opacity-100">
+                    <td className="px-5 py-4"><StatusBadge status={lead.status} /></td>
+                    <td className="px-5 py-4 text-ink-500">{lead.owner_id ? "Assigned" : "Unassigned"}</td>
+                    <td className="px-5 py-4 text-ink-400">{formatDate(lead.created_at)}</td>
+                    <td className="px-5 py-4 text-right">
+                      <Link href={`/admin/leads/${lead.id}`} className="text-xs font-semibold text-rust-500 transition-opacity opacity-0 group-hover:opacity-100">
                         Open →
                       </Link>
                     </td>
@@ -121,7 +125,7 @@ export default async function LeadsPage({ searchParams }) {
             </table>
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }

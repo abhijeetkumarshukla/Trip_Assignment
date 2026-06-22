@@ -48,86 +48,100 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-rust-500">Overview</p>
-          <h1 className="font-display text-3xl font-semibold text-ink-500 sm:text-4xl">Dashboard</h1>
-        </div>
-        <div className="flex gap-2">
-          <Link href="/admin/leads" className="btn-ghost text-xs">View leads</Link>
-          <Link href="/admin/trips" className="btn-primary text-xs">Manage trips</Link>
-        </div>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="card animate-fade-up p-6">
-          <p className="text-xs font-semibold uppercase tracking-widest text-ink-300">Total leads</p>
-          <p className="mt-2 font-display text-5xl font-semibold text-ink-500">{totalLeads}</p>
-          <p className="mt-2 text-sm text-ink-300">All-time enquiries across every trip</p>
-        </div>
-
-        <div className="card animate-fade-up p-6 sm:col-span-2">
-          <p className="text-xs font-semibold uppercase tracking-widest text-ink-300">Leads by status</p>
-          {activeStatuses.length === 0 ? (
-            <p className="mt-4 text-sm text-ink-300">No leads yet.</p>
-          ) : (
-            <ul className="mt-4 space-y-2.5">
-              {byStatus.map((row) => (
-                <li key={row.status} className="flex items-center gap-3">
-                  <span className="w-28 shrink-0">
-                    <StatusBadge status={row.status} />
-                  </span>
-                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-cream-200">
-                    <div
-                      className="h-full rounded-full bg-rust-400 transition-all"
-                      style={{ width: `${(row.count / maxStatusCount) * 100}%` }}
-                    />
-                  </div>
-                  <span className="w-8 text-right text-sm font-semibold text-ink-500">{row.count}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </div>
-
-      <div className="card p-6">
-        <div className="mb-4 flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-ink-300">Leads per trip</p>
-            <h2 className="font-display text-xl font-semibold text-ink-500">Where interest is concentrated</h2>
+      <section className="rounded-[2rem] border border-ink-100/15 bg-white p-8 shadow-sm shadow-ink-200/10">
+        <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xs uppercase tracking-[0.35em] text-rust-500">Admin dashboard</p>
+            <h1 className="mt-4 text-4xl font-semibold text-ink-900">Your Nomichi operational overview</h1>
+            <p className="mt-3 text-sm leading-6 text-ink-500">
+              Monitor lead flow, trip interest, and team progress from one central workspace.
+            </p>
           </div>
-          <Link href="/admin/leads" className="text-xs font-semibold text-rust-500 hover:underline">
-            See all leads →
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/admin/leads" className="rounded-full border border-ink-100 bg-cream-100 px-4 py-2 text-sm font-semibold text-ink-700 transition hover:bg-cream-200">
+              View leads
+            </Link>
+            <Link href="/admin/trips" className="btn-primary text-sm">
+              Manage trips
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="grid gap-6 md:grid-cols-3">
+        <div className="rounded-[2rem] border border-ink-100/15 bg-cream-50 p-6 shadow-sm">
+          <p className="text-xs uppercase tracking-[0.35em] text-ink-400">Total leads</p>
+          <p className="mt-4 text-5xl font-semibold text-ink-900">{totalLeads}</p>
+          <p className="mt-3 text-sm text-ink-500">All enquiries in the database so far.</p>
+        </div>
+        <div className="rounded-[2rem] border border-ink-100/15 bg-cream-50 p-6 shadow-sm">
+          <p className="text-xs uppercase tracking-[0.35em] text-ink-400">Trips with interest</p>
+          <p className="mt-4 text-5xl font-semibold text-ink-900">{perTrip.length}</p>
+          <p className="mt-3 text-sm text-ink-500">Trips that have at least one lead.</p>
+        </div>
+        <div className="rounded-[2rem] border border-ink-100/15 bg-cream-50 p-6 shadow-sm">
+          <p className="text-xs uppercase tracking-[0.35em] text-ink-400">Top trip</p>
+          <p className="mt-4 text-3xl font-semibold text-ink-900">{perTrip[0]?.trip_name || "No data yet"}</p>
+          <p className="mt-3 text-sm text-ink-500">{perTrip[0]?.destination || "Waiting for enquiries."}</p>
+        </div>
+      </section>
+
+      <section className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
+        <div className="rounded-[2rem] border border-ink-100/15 bg-white p-6 shadow-sm">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-xs uppercase tracking-[0.35em] text-ink-400">Leads by status</p>
+              <h2 className="mt-2 text-xl font-semibold text-ink-900">Pipeline snapshot</h2>
+            </div>
+            <span className="rounded-full bg-ink-950 px-3 py-1 text-xs font-semibold text-cream-100">{totalLeads} total</span>
+          </div>
+          <div className="mt-6 space-y-3">
+            {byStatus.map((row) => (
+              <div key={row.status} className="flex items-center gap-4 rounded-3xl border border-ink-100/70 bg-cream-50 p-4">
+                <div className="min-w-[6rem]">
+                  <StatusBadge status={row.status} />
+                </div>
+                <div className="flex-1 overflow-hidden rounded-full bg-ink-100/10">
+                  <div
+                    className="h-2 rounded-full bg-rust-500 transition-all"
+                    style={{ width: `${(row.count / maxStatusCount) * 100}%` }}
+                  />
+                </div>
+                <span className="min-w-[2rem] text-right text-sm font-semibold text-ink-700">{row.count}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {perTrip.length === 0 ? (
-          <p className="py-8 text-center text-sm text-ink-300">No leads linked to trips yet.</p>
-        ) : (
-          <ul className="divide-y divide-ink-100">
-            {perTrip.map((row) => (
-              <li key={row.trip_id} className="flex items-center gap-4 py-3">
-                <div className="min-w-0 flex-1">
-                  <Link href="/admin/trips" className="truncate font-medium text-ink-500 hover:text-rust-500">
-                    {row.trip_name}
-                  </Link>
-                  <p className="truncate text-xs text-ink-300">{row.destination}</p>
-                </div>
-                <div className="hidden w-40 sm:block">
-                  <div className="h-2 overflow-hidden rounded-full bg-cream-200">
-                    <div
-                      className="h-full rounded-full bg-olive-400"
-                      style={{ width: `${(row.count / maxTripCount) * 100}%` }}
-                    />
+        <div className="rounded-[2rem] border border-ink-100/15 bg-white p-6 shadow-sm">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-xs uppercase tracking-[0.35em] text-ink-400">Trips</p>
+              <h2 className="mt-2 text-xl font-semibold text-ink-900">Lead demand</h2>
+            </div>
+            <Link href="/admin/leads" className="text-sm font-semibold text-rust-500 hover:underline">
+              See all →
+            </Link>
+          </div>
+          <ul className="mt-6 space-y-3">
+            {perTrip.length === 0 ? (
+              <p className="text-sm text-ink-500">No trip interest yet.</p>
+            ) : (
+              perTrip.map((row) => (
+                <li key={row.trip_id} className="rounded-3xl border border-ink-100/70 bg-cream-50 p-4">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <p className="font-medium text-ink-900">{row.trip_name}</p>
+                      <p className="text-sm text-ink-500">{row.destination}</p>
+                    </div>
+                    <span className="rounded-full bg-rust-100 px-3 py-1 text-xs font-semibold text-rust-700">{row.count} leads</span>
                   </div>
-                </div>
-                <span className="w-8 text-right font-display text-lg font-semibold text-ink-500">{row.count}</span>
-              </li>
-            ))}
+                </li>
+              ))
+            )}
           </ul>
-        )}
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

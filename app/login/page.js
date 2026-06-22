@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import LoginForm from "@/components/LoginForm";
 
@@ -19,19 +20,30 @@ export default async function LoginPage({ searchParams }) {
         aria-hidden="true"
       />
 
-      <div className="relative w-full max-w-sm">
-        <div className="mb-6 text-center">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-rust-500 text-lg font-bold text-white shadow-card">N</span>
-            <span className="font-display text-2xl font-semibold text-cream-100">Nomichi</span>
-          </Link>
-          <p className="mt-2 text-sm text-cream-200">Sign in to the Trip Desk</p>
+      <div className="relative w-full max-w-md">
+        <div className="mb-8 rounded-[2rem] border border-white/10 bg-cream-100/90 p-8 shadow-2xl shadow-ink-900/10 backdrop-blur-xl">
+          <div className="mb-6 flex items-center justify-center">
+            <Image
+              src="https://www.thenomichi.com/Logo-Rust-cropped.svg"
+              alt="Nomichi logo"
+              width={160}
+              height={40}
+              className="h-10 w-auto rounded-lg object-contain"
+            />
+          </div>
+          <div className="text-center">
+            <p className="text-sm uppercase tracking-[0.35em] text-rust-500">Admin sign in</p>
+            <h1 className="mt-3 text-3xl font-semibold text-ink-900">Welcome back</h1>
+            <p className="mt-2 text-sm text-ink-500">Access the Nomichi Trip Desk to manage leads, trips, and follow-up messages.</p>
+          </div>
         </div>
 
-        <LoginForm redirectPath={safeRedirect} />
+        <div className="rounded-[2rem] border border-ink-100/40 bg-white/95 p-8 shadow-2xl shadow-ink-900/5 backdrop-blur-xl">
+          <LoginForm redirectPath={safeRedirect} />
+        </div>
 
-        <p className="mt-4 text-center text-xs text-cream-200/70">
-          <Link href="/" className="underline-offset-2 hover:underline">← Back to the website</Link>
+        <p className="mt-6 text-center text-xs text-cream-200/80">
+          <Link href="/" className="font-medium text-cream-100 underline-offset-2 hover:text-white hover:underline">← Back to the website</Link>
         </p>
       </div>
     </main>
