@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { signOut } from "@/lib/actions";
 
 export default function AdminHeader({ user }) {
@@ -7,12 +8,13 @@ export default function AdminHeader({ user }) {
     <header className="sticky top-0 z-30 border-b border-ink-100 bg-cream-100/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <a href="/admin" className="flex items-center gap-2">
-          <img
+          <Image
             src="https://www.thenomichi.com/Logo-Rust-cropped.svg"
             alt="Nomichi logo"
+            width={160}
+            height={40}
             className="h-10 w-auto rounded-lg object-contain"
           />
-          
         </a>
         <div className="flex items-center gap-4">
           <nav className="hidden items-center gap-1 sm:flex">

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import EnquiryForm from "@/components/public/EnquiryForm";
 import TripGrid from "@/components/public/TripGrid";
 import { createAnonServerClient } from "@/lib/supabase-server";
@@ -82,12 +83,13 @@ export default async function HomePage() {
       <footer className="border-t border-ink-100 bg-cream-100">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-center gap-2">
-            <img
+            <Image
               src="https://www.thenomichi.com/Logo-Rust-cropped.svg"
               alt="Nomichi logo"
+              width={160}
+              height={28}
               className="h-7 w-40 rounded-lg object-contain"
             />
-            
           </div>
           <p className="text-xs text-ink-300">
             © {new Date().getFullYear()} Nomichi. 
